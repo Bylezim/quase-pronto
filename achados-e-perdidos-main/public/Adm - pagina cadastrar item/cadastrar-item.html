@@ -31,7 +31,6 @@
     </div>
   </header>
 
-  <!-- MENU LATERAL -->
   <aside class="menu-lateral" id="menuLateral">
     <nav class="menu" role="navigation" aria-label="Menu principal">
       <a href="/inicio"><span class="material-icons">home</span><span>Início</span></a>
@@ -59,7 +58,7 @@
 
   <main>
     <h2 class="estilo">Cadastrar Item</h2>
-    <form class="formulario-cadastrar">
+    <form class="formulario-cadastrar" enctype="multipart/form-data">
       <p class="titulo">Criação de item perdido</p>
       <label for="nome-produto">Nome do Produto</label>
       <input type="text" id="nome-produto" placeholder="Produto" />
@@ -88,6 +87,15 @@
           <label for="data-encontro">Data de Encontro</label>
           <input type="date" id="data-encontro" />
         </div>
+      </div>
+
+      <div class="file-row">
+        <p class="texto">Anexe uma imagem do item:</p>
+        <label class="custom-file-upload">
+          <span class="material-symbols-outlined">upload</span>
+          <span class="file-name">Escolher arquivo</span>
+          <input type="file" id="contact-imagem" name="imagem" accept="image/*" />
+        </label>
       </div>
 
       <button type="submit">Cadastrar</button>

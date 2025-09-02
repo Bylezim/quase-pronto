@@ -74,13 +74,21 @@ document.addEventListener("DOMContentLoaded", function () {
   }
 
   if (categoriaSelect) {
-    categoriaSelect.innerHTML =
-      '<option value="">Selecione uma categoria</option>';
+    categoriaSelect.innerHTML = '<option value="">Selecione uma categoria</option>';
     categorias.forEach((categoria) => {
       const option = document.createElement("option");
       option.textContent = categoria;
       option.value = categoria;
       categoriaSelect.appendChild(option);
+    });
+  }
+
+  // Atualizar nome do arquivo selecionado
+  const fileInput = document.getElementById("contact-imagem");
+  const fileNameSpan = document.querySelector(".file-name");
+  if (fileInput && fileNameSpan) {
+    fileInput.addEventListener("change", () => {
+      fileNameSpan.textContent = fileInput.files[0]?.name || "Escolher arquivo";
     });
   }
 
@@ -98,6 +106,7 @@ document.addEventListener("DOMContentLoaded", function () {
         const categoria = document.getElementById("categoria");
         const descricao = document.getElementById("descricao");
         const dataEncontro = document.getElementById("data-encontro");
+        const imagem = document.getElementById("contact-imagem");
 
         let isValid = true;
 
@@ -143,35 +152,33 @@ document.addEventListener("DOMContentLoaded", function () {
           const tipo_usuario = localStorage.getItem("userTipo");
 
           if (!id_usuario || tipo_usuario !== "admin") {
-            alert(
-              "Você precisa estar logado como administrador para cadastrar itens."
-            );
+            alert("Você precisa estar logado como administrador para cadastrar itens.");
             return;
           }
 
           // Preparar dados para envio
-          const data = {
-            nome: nomeProduto.value.trim(),
-            local: local.value,
-            data_encontro: dataEncontro.value,
-            categoria: categoria.value,
-            descricao: descricao.value.trim(),
-            id_usuario,
-            tipo_usuario,
-          };
+          const formData = new FormData();
+          formData.append("nome", nomeProduto.value.trim());
+          formData.append("local", local.value);
+          formData.append("data_encontro", dataEncontro.value);
+          formData.append("categoria", categoria.value);
+          formData.append("descricao", descricao.value.trim());
+          formData.append("id_usuario", id_usuario);
+          formData.append("tipo_usuario", tipo_usuario);
+          if (imagem.files[0]) {
+            formData.append("imagem", imagem.files[0]);
+          }
 
           try {
             const response = await fetch("/items", {
               method: "POST",
-              headers: {
-                "Content-Type": "application/json",
-              },
-              body: JSON.stringify(data),
+              body: formData,
             });
 
             if (response.ok) {
               alert("Item cadastrado com sucesso!");
               form.reset();
+              fileNameSpan.textContent = "Escolher arquivo";
             } else {
               const error = await response.json();
               alert(error.message || "Erro ao cadastrar item.");
@@ -186,11 +193,8 @@ document.addEventListener("DOMContentLoaded", function () {
       });
     }
   }
-});
 
-// Melhorar a experiência em dispositivos móveis
-document.addEventListener("DOMContentLoaded", function () {
-  // Prevenir zoom em inputs em iOS
+  // Melhorar a experiência em dispositivos móveis
   if (navigator.userAgent.match(/iPhone|iPad|iPod/i)) {
     const inputs = document.querySelectorAll("input, select, textarea");
     inputs.forEach((input) => {

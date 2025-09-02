@@ -6,6 +6,7 @@
   --cinza-escuro: #2d2d2d;
   --fundo: #f5f5f5;
   --branco: #fff;
+  --cinza-borda: #c0c0c0;
 }
 
 * {
@@ -21,7 +22,7 @@ body {
   overflow-x: hidden;
 }
 
-/* CABEÇALHO FIXO - MODIFICADO */
+/* CABEÇALHO FIXO */
 header {
   position: fixed;
   top: 0;
@@ -37,11 +38,11 @@ header {
   z-index: 50;
 }
 
-/* NOVO: Container para botão e logo - AJUSTADO */
+/* Container para botão e logo */
 .header-left {
   display: flex;
   align-items: center;
-  gap: 8px; /* Reduzido de 12px para 8px */
+  gap: 8px;
 }
 
 /* BOTÃO DO MENU */
@@ -61,7 +62,7 @@ header {
   color: var(--preto);
 }
 
-/* LOGO - MODIFICADO */
+/* LOGO */
 .menu-logo {
   display: flex;
   align-items: center;
@@ -101,7 +102,7 @@ header {
   color: var(--azul);
 }
 
-/* MENU LATERAL FIXO - AJUSTADO */
+/* MENU LATERAL FIXO */
 .menu-lateral {
   position: fixed;
   top: 0;
@@ -111,7 +112,7 @@ header {
   padding-top: 60px;
   background: var(--branco);
   box-shadow: 2px 0 6px rgba(0, 0, 0, 0.04);
-  overflow: hidden; /* Alterado de overflow-y: auto para overflow: hidden */
+  overflow: hidden;
   transition: transform 0.28s ease;
   z-index: 40;
   transform: translateX(0);
@@ -137,8 +138,8 @@ nav.menu {
   flex-direction: column;
   gap: 4px;
   padding: 8px 6px 16px;
-  height: calc(100vh - 120px); /* Altura ajustada */
-  overflow-y: auto; /* Scroll apenas no menu */
+  height: calc(100vh - 120px);
+  overflow-y: auto;
 }
 
 nav.menu a {
@@ -185,7 +186,7 @@ nav.menu a.ativo .material-icons {
   background: linear-gradient(90deg, rgba(0, 0, 0, 0.03), transparent);
 }
 
-/* RODAPÉ DA BARRA LATERAL - AJUSTADO */
+/* RODAPÉ DA BARRA LATERAL */
 .rodape-lateral {
   position: absolute;
   bottom: 12px;
@@ -210,13 +211,12 @@ nav.menu a.ativo .material-icons {
   color: var(--preto);
 }
 
-/* ÁREA PRINCIPAL DO CONTEÚDO - MODIFICADO */
+/* ÁREA PRINCIPAL DO CONTEÚDO */
 main {
   padding: 84px 20px 20px;
   min-height: 90vh;
   transition: margin-left 0.28s ease;
   margin-left: 220px;
-  /* Largura da sidebar */
 }
 
 /* Quando a sidebar está escondida */
@@ -230,22 +230,19 @@ main {
   border-radius: 12px;
   padding: 20px;
   width: 100%;
-  /* Alterado para 100% */
   max-width: none;
   margin: 0 auto 20px auto;
   box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
   min-height: 52vh;
   transition: width 0.28s ease;
-  /* Adicionada transição suave */
 }
 
-/* Ajuste do título - MODIFICADO */
+/* Ajuste do título */
 .estilo {
   margin-left: 0;
   font-size: 30px;
   text-align: left;
   width: 100%;
-  /* Alterado para 100% */
   margin: 0 auto 20px auto;
   padding-left: 0;
   font-weight: 600;
@@ -293,15 +290,76 @@ main {
   flex-wrap: wrap;
 }
 
-.formulario-grid>div {
+.formulario-grid > div {
   flex: 1;
   min-width: 250px;
 }
 
-.formulario-cadastrar textarea {
+ فرمulario-cadastrar textarea {
   min-height: 110px;
   resize: none;
   width: 100%;
+}
+
+/* Estilização para o texto do upload */
+.texto {
+  font-size: 17px;
+  letter-spacing: 0.5px;
+  color: #5a5a5a;
+  margin-bottom: 6px;
+  text-transform: uppercase;
+}
+
+/* Estilização para a file-row para garantir visibilidade e posicionamento */
+.file-row {
+  display: block;
+  width: 100%;
+  margin-bottom: 18px;
+}
+
+/* Botão customizado para upload - Estilização original fornecida */
+.custom-file-upload {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 4px;
+  gap: 8px;
+  border: 2px solid var(--cinza-borda);
+  padding: 5px;
+  border-radius: 6px;
+  font-size: 14px;
+  color: var(--cinza-escuro);
+  cursor: pointer;
+  transition: all 0.3s ease;
+  flex: 1;
+  max-width: 180px;
+}
+
+.custom-file-upload input[type="file"] {
+  display: none;
+}
+
+.custom-file-upload .file-name {
+  margin-left: 8px;
+  color: var(--cinza-escuro);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 150px;
+  padding-right: 5px;
+}
+
+.custom-file-upload:hover {
+  border-color: #666;
+  background: #f9f9f9;
+}
+
+.custom-file-upload .material-symbols-outlined {
+  color: var(--cinza-escuro);
+}
+
+.custom-file-upload {
+  max-width: 100%;
 }
 
 /* Botão de envio */
@@ -332,7 +390,7 @@ main {
   margin-bottom: 20px;
 }
 
-/* Responsivo - Mobile - NÃO ALTERADO (como solicitado) */
+/* Responsivo - Mobile */
 @media (max-width: 900px) {
   .menu-lateral {
     transform: translateX(-100%);
@@ -347,7 +405,6 @@ main {
 
   main {
     margin-left: 0 !important;
-    /* Força margin-left 0 em mobile */
     padding: 84px 15px 20px;
     width: 100%;
   }
@@ -360,10 +417,8 @@ main {
 
   .estilo {
     width: 100%;
-    /* Largura total em mobile */
     margin: 0 auto 15px auto;
     padding-left: 15px;
-    /* Adiciona um pequeno espaçamento */
   }
 
   .formulario-grid {
@@ -371,7 +426,7 @@ main {
     gap: 0;
   }
 
-  .formulario-grid>div {
+  .formulario-grid > div {
     width: 100%;
     min-width: auto;
   }
@@ -394,8 +449,7 @@ main {
     font-size: 20px;
   }
 
-  /* Garantir que o menu não afete o layout em mobile quando escondido */
-  .menu-lateral:not(.aberto)~main {
+  .menu-lateral:not(.aberto) ~ main {
     margin-left: 0 !important;
   }
 }
@@ -443,7 +497,7 @@ main {
   }
 }
 
-/* Para tablets - MODIFICADO */
+/* Para tablets */
 @media (min-width: 901px) and (max-width: 1024px) {
   .menu-lateral {
     width: 200px;
@@ -453,11 +507,11 @@ main {
     margin-left: 200px;
   }
 
-  .menu-lateral.escondido~main {
+  .menu-lateral.escondido ~ main {
     margin-left: 0;
   }
 
-  .formulario-grid>div {
+  .formulario-grid > div {
     min-width: 200px;
   }
 }

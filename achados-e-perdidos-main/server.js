@@ -168,56 +168,62 @@ fastify.put("/users/:id/password", async (request, reply) => {
   }
 });
 
-// Rota para cadastro de itens
+// Rota para cadastro de itens (atualizada para suportar upload de imagem)
 fastify.post("/items", async (request, reply) => {
-  const {
-    nome,
-    local,
-    data_encontro,
-    categoria,
-    descricao,
-    id_usuario,
-    tipo_usuario,
-  } = request.body;
-
-  if (
-    !nome ||
-    !local ||
-    !data_encontro ||
-    !categoria ||
-    !descricao ||
-    !id_usuario ||
-    !tipo_usuario
-  ) {
-    return reply
-      .status(400)
-      .send({ message: "Todos os campos são obrigatórios." });
-  }
-
-  if (tipo_usuario !== "admin") {
-    return reply.status(403).send({
-      message: "Acesso negado: Apenas administradores podem cadastrar itens.",
-    });
-  }
-
-  const query =
-    "INSERT INTO itens (id_usuario, nome, local, data_encontro, categoria, descricao, imagem) VALUES (?, ?, ?, ?, ?, ?, NULL)";
-
   try {
+    const data = await request.body;
+    const nome = data.nome?.value;
+    const local = data.local?.value;
+    const data_encontro = data.data_encontro?.value;
+    const categoria = data.categoria?.value;
+    const descricao = data.descricao?.value;
+    const id_usuario = parseInt(data.id_usuario?.value);
+    const tipo_usuario = data.tipo_usuario?.value;
+    const file = data.imagem ? await data.imagem.toBuffer() : null;
+    let filePath = null;
+
+    if (!nome || !local || !data_encontro || !categoria || !descricao || !id_usuario || !tipo_usuario) {
+      return reply.status(400).send({ message: "Todos os campos são obrigatórios." });
+    }
+
+    if (tipo_usuario !== "admin") {
+      return reply.status(403).send({
+        message: "Acesso negado: Apenas administradores podem cadastrar itens.",
+      });
+    }
+
+    if (file) {
+      const originalName = data.imagem.filename;
+      const ext = path.extname(originalName);
+      const fileName = `item-${Date.now()}${ext}`;
+      const uploadDir = path.join(__dirname, "public/uploads");
+
+      if (!fs.existsSync(uploadDir)) {
+        fs.mkdirSync(uploadDir, { recursive: true });
+        console.log(`Pasta criada: ${uploadDir}`);
+      }
+
+      filePath = path.join(uploadDir, fileName);
+      fs.writeFileSync(filePath, file);
+      filePath = `/uploads/${fileName}`;
+      console.log(`Imagem salva em: ${filePath}`);
+    }
+
+    const query =
+      "INSERT INTO itens (id_usuario, nome, local, data_encontro, categoria, descricao, imagem) VALUES (?, ?, ?, ?, ?, ?, ?)";
+    const params = [id_usuario, nome, local, data_encontro, categoria, descricao, filePath];
+
     await new Promise((resolve, reject) => {
-      db.query(
-        query,
-        [id_usuario, nome, local, data_encontro, categoria, descricao],
-        (err, results) => {
-          if (err) reject(err);
-          else resolve(results);
-        }
-      );
+      db.query(query, params, (err, results) => {
+        if (err) reject(err);
+        else resolve(results);
+      });
     });
+
     return reply.status(201).send({ message: "Item cadastrado com sucesso!" });
   } catch (err) {
     console.error("Erro ao inserir item:", err);
-    return reply.status(500).send({ message: "Erro ao cadastrar item." });
+    return reply.status(500).send({ message: "Erro ao cadastrar item.", error: err.message });
   }
 });
 
